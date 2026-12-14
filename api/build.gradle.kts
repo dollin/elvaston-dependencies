@@ -10,7 +10,19 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
+}
+
+ktlint {
+    version.set("1.8.0")
+}
+
+configurations.matching { it.name.startsWith("ktlint") }.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.kotlin") {
+            useVersion("2.2.21")
+        }
+    }
 }
 
 repositories {
@@ -78,6 +90,10 @@ dependencies {
     testImplementation(libs.mockk)
     testImplementation(libs.springmockk)
     testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+tasks.withType<Test>().configureEach {
+    jvmArgs("--sun-misc-unsafe-memory-access=allow", "-Xshare:off")
 }
 
 tasks.test {
