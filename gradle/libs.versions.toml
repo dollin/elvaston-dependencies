@@ -27,7 +27,7 @@ kotlin-logging = "8.0.7"
 otel-instrumentation = "2.34.0"
 
 # JSON / serialization
-json = "20260814"
+json = "20261213"
 
 # Utilities
 caffeine = "3.3.1"
